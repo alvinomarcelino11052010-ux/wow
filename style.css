@@ -1,0 +1,113 @@
+/* @code the world */
+
+:root {
+    --sunlight: #ffffff;
+    --shadow: #111111;
+}
+
+ body {
+    margin: 0;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: #000;
+}
+
+
+.moon {
+    position: relative;
+    display: inline-block;
+    width: 19rem;
+    height: 19rem;
+    border-radius: 50%;
+    overflow: hidden;
+}
+
+.light {
+    box-sizing: border-box;
+    width: 19rem;
+    height: 19rem;
+    background-color: var(--sunlight);
+    border-radius: 50%;
+    border-left: 10rem solid var(--sunlight);
+    border-right: 10rem solid var(--sunlight);
+    animation: cycle 20s linear infinite reverse;
+    filter: blur(0.5rem);
+}
+
+.texture {
+    position: absolute;
+    margin-top: -20rem;
+    width: 19rem;
+    height: 19rem;
+    background-image: url("https://codetheworld.io/wp-content/uploads/2024/03/moon.jpeg");
+    border-radius: 50%;
+    background-position: center center;
+    background-size: 160%;
+    background-repeat: no-repeat;
+    mix-blend-mode: multiply;
+}
+
+.sphere {
+    position: absolute;
+    margin-top: -20.3rem;
+    margin-left: -0.3rem;
+    width: 19.75rem;
+    height: 19.75rem;
+    border-radius: 50%;
+    box-shadow: 
+        inset 0 0 10rem #000,
+        inset 0 0 5rem #000,
+        inset 0 0 3rem #000;
+       filter: blur(0.1rem);
+}
+
+@keyframes cycle {
+    0% {
+        border-left: 0 solid var(--sunlight);
+        border-right: 10rem solid var(--shadow);
+        background-color: var(--shadow);
+        transform: rotate(-10deg);
+    }
+
+    24% {
+        background-color: var(--shadow);
+    }
+
+    25% {
+        border-left: 10rem solid var(--sunlight);
+        border-right: 10rem solid var(--shadow);
+        background-color: var(--sunlight);
+    }
+
+    50% {
+        border-left: 0 solid var(--sunlight);
+        border-right: 0 solid var(--shadow);
+        background-color: var(--sunlight);
+        transform: rotate(0deg);
+    }
+
+    50% {
+        border-left: 0 solid var(--shadow);
+    }
+
+    74.9999% {
+        background-color: var(--sunlight);
+        border-right: 0 solid var(--sunlight);
+    }
+
+    75% {
+        border-left: 10rem solid var(--shadow);
+        border-right: 10rem solid var(--sunlight);
+        background-color: var(--shadow); 
+    }
+
+    100% {
+        border-left: 10rem solid var(--shadow);
+        border-right: 0 solid var(--sunlight);
+        background-color: var(--shadow);
+        transform: rotate(10deg);
+    }
+}
+
